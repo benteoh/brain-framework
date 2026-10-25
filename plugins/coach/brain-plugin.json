@@ -1,6 +1,6 @@
 {
   "name": "coach",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "brain": ">=0.1.0 <0.2.0",
   "description": "Evidence-led coaching subskills (chess, language) sharing one plugin and one Learning-rooted data convention.",
   "dataRoot": "Learning",
