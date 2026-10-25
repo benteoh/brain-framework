@@ -277,9 +277,29 @@ export async function updateInstance({ sourceRoot, targetRoot, toVersion }) {
   await writeJson(path.join(targetRoot, MANAGED_FILES_PATH), metadata)
   await writeLocalState(targetRoot, { sourceRoot })
 
+  // The tracked manifest is what a fresh clone syncs from, so its plugin versions must
+  // follow the plugin manifests actually installed — otherwise an update ships new plugin
+  // code while the manifest still advertises the old version.
+  const installedPluginVersions = {}
+  for (const name of Object.keys(metadata.plugins ?? {})) {
+    try {
+      const descriptor = JSON.parse(
+        await readFile(path.join(sourceRoot, 'plugins', name, 'brain-plugin.json'), 'utf8'),
+      )
+      installedPluginVersions[name] = descriptor.version
+    } catch {
+      // A plugin whose source is missing keeps whatever the manifest already records.
+    }
+  }
+
   await writeManifest(targetRoot, {
     ...manifest,
     framework: { ...manifest.framework, version: toVersion },
+    plugins: (manifest.plugins ?? []).map((plugin) =>
+      installedPluginVersions[plugin.name]
+        ? { ...plugin, version: installedPluginVersions[plugin.name] }
+        : plugin,
+    ),
   })
 
   return { status: filesToUpdate.length ? 'updated' : 'unchanged', files: filesToUpdate }
