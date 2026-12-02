@@ -7,6 +7,8 @@ description: Initialise, inspect, validate, update, and extend a Brain instance.
 
 Use the bundled manager for structural operations. Do not improvise file copies when a command exists.
 
+Note shape is host-owned. Read the vault's `AGENTS.md` (or equivalent) for its document types before writing, and follow those over any generic default here.
+
 ```bash
 node skills/brain/scripts/brain.mjs validate
 node skills/brain/scripts/brain.mjs init --target /path/to/brain

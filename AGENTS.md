@@ -18,7 +18,7 @@ Work through this loop when it serves the user's goal:
 
 - Distinguish exposure from demonstrated learning.
 - Prefer evidence from unaided recall, transfer, decisions, and real performance.
-- Record distilled insights and belief updates, not transcripts or source dumps.
+- Record distilled topic claims in concept notes, and the personal record — what was tried, what changed, what to revisit — in dated session notes. Never transcripts or source dumps.
 - State uncertainty when a diagnosis is only a hypothesis.
 - Choose the smallest useful next practice rather than generating a complete curriculum upfront.
 - Agent-authored material is a claim awaiting a test, never evidence of learning. This holds however well made it is, and applies to the agent's own notes and explanations first.

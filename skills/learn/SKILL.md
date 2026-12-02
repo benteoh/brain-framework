@@ -75,9 +75,9 @@ So two obligations attach to any mode where the coach writes. Neither is optiona
 
 **Challenge vague direction, hard.** "Write up king safety" is a topic, not direction. Name the vagueness and make the learner choose: *the evidence shows two distinct failures here — which one, and why do you think they're the same thing?* A coach that accepts vague direction and returns polished prose has produced a document, not a note. The same applies to the learner's stated understanding: if they claim to have got something that the session's own evidence says they did not, say so plainly and show the evidence.
 
-**Owe retrieval, not just prose.** The encoding effort skipped at authoring time has to be paid later or it is simply skipped. Every coach-written note ends with a review cue, and a session opens by testing a sample of earlier notes through unaided recall or transfer before adding new ones. `review-learning` already draws the line this depends on — demonstrated performance versus agent-authored material — and coach-written notes sit squarely on the wrong side of it until tested.
+**Owe retrieval, not just prose.** The encoding effort skipped at authoring time has to be paid later or it is simply skipped. Every coach-written session note ends with a review cue, and a session opens by testing a sample of earlier notes through unaided recall or transfer before adding new ones. The concept doc is the distilled output; the session note is where the personal record and the cue live. `review-learning` already draws the line this depends on — demonstrated performance versus agent-authored material — and coach-written notes sit squarely on the wrong side of it until tested.
 
-Never let note volume stand in for progress. A subject doc that has grown every week and never been tested is an inventory, not a record of learning.
+Never let note volume stand in for progress. A session log that has grown every week and never been tested is an inventory, not a record of learning.
 
 Teach clearly, and engage genuinely when the learner pushes back or questions something — don't deflect. Keep responses tight: this is a conversation, not a lecture. Flag insights as they emerge — when something non-obvious or belief-changing surfaces mid-session, note it immediately rather than waiting for session end. When something the learner raises doesn't fit the current subject map, say so explicitly: it may be worth adding as a new subject.
 
@@ -94,8 +94,7 @@ Learning/<Subject>/
 ├── Chapters/
 │   └── <date>-<slug>.json  # authored chapter payloads, replayable
 └── Sessions/
-    └── <date> <topic>.md   # subjects touched, focus, what was covered, key insights/evidence,
-                             # subjects updated, open questions raised
+    └── <date> <topic>.md   # what happened, evidence, what changed, next step or review cue
 ```
 
 "Current focus" is whichever row of the Subjects table is marked "In progress" — never a separate file. A domain plugin may add its own files under `Learning/<Subject>/` for evidence with no generic equivalent (a vocabulary log, imported games, engine analysis), but it must extend this shape rather than reinvent it.
@@ -104,13 +103,16 @@ Learning/<Subject>/
 
 Each row the subject map's Subjects table links to is a **subject doc**: `Learning/<Subject>/<Concept>.md`, one file per specific concept or topic — distinct from the subject map itself (the top-level index and Subjects table) and from session notes (a dated log of what happened in one sitting). The subject map's table links straight to it, e.g. a row rendered as `[[The Investment Loop]] | 2 | In progress`.
 
-Notes capture **what was learned**, not what was said. Never transcribe — distill. Every subject doc has:
+A subject doc is written about the topic, not about the learner. It states what is true, why it is true, where it stops being true, and what remains unresolved. The learner's progress, mistakes and change of mind belong in the dated session note that produced the doc, not here.
 
-- **Key Ideas** — non-obvious, distilled bullets. No definitions. No obvious facts.
+Shape: claim → mechanism or reason → example or boundary → sources, then:
+
 - **Open Questions** — unresolved things worth coming back to.
-- **So What For Me** — personal application, not theory.
-- **Belief Updates** — what changed ("I thought X → now I think Y").
 - **Related** — wikilinks to other subjects whose concepts meaningfully overlap. Add this section whenever a doc references ideas covered elsewhere on the map. Keep inline content clean; let Related carry the cross-links.
+
+Prose is the default. Bullets are for genuine lists, not for chopping an explanation into fragments. A note that only says "Ben is learning this" has recorded an activity, not a topic.
+
+If the host vault declares its own note conventions — for example document types in `AGENTS.md` — those win over this portable baseline.
 
 ### Confidence rubric (1–5)
 

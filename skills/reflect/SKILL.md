@@ -17,3 +17,9 @@ Use this skill after a lesson, project, decision, game, test, or other performan
 - Ask before writing to learner-owned notes.
 
 When saving, update the existing subject or profile structure if one exists. Keep raw transcripts and bulky artifacts separate from the distilled note. Link related notes with the host knowledge system's native links; use `[[wikilinks]]` in Obsidian.
+
+## Where the output goes
+
+- A durable claim about the topic belongs in a concept or subject note, written topic-first.
+- The personal record — what was tried, what the evidence showed, what changed, what to revisit — belongs in the dated session note.
+- Write records in the learner's own voice (first person), not as third-person narration about them.
